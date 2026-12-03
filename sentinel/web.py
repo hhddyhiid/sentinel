@@ -21,7 +21,8 @@ from urllib.parse import parse_qs, urlparse
 
 from .agent import DueDiligenceAgent
 from .config import Settings
-from .html import render_error, render_landing, render_report
+from .errors import FixtureMissing
+from .html import render_error, render_landing, render_offline_miss, render_report
 from .sources.coingecko import CoingeckoClient
 from .sources.geckoterminal import GeckoTerminalClient
 from .sources.solana import SolanaRpcClient
@@ -135,12 +136,22 @@ class SentinelHandler(BaseHTTPRequestHandler):
         except PermissionError as exc:
             self._send(403, render_error(str(exc)).encode("utf-8"), "text/html; charset=utf-8", body=body)
             return
+        except FixtureMissing as exc:
+            if as_json:
+                self._send(502, json.dumps({"error": "FixtureMissing", "detail": str(exc)[:300]}).encode(), "application/json", body=body)
+            else:
+                self._send(
+                    404,
+                    render_offline_miss(self.app.examples, os.path.basename(self.app.fixtures), mint).encode("utf-8"),
+                    "text/html; charset=utf-8",
+                    body=body,
+                )
+            return
         except Exception as exc:  # noqa: BLE001
             if as_json:
                 self._send(502, json.dumps({"error": type(exc).__name__, "detail": str(exc)[:300]}).encode(), "application/json", body=body)
             else:
-                detail = "The recorded scenario has no responses for this mint." if "FixtureMissing" in type(exc).__name__ else f"{type(exc).__name__}"
-                self._send(404, render_error("No memo could be produced for that mint.", detail).encode("utf-8"), "text/html; charset=utf-8", body=body)
+                self._send(500, render_error("The scan failed before it could produce a memo.", f"{type(exc).__name__}").encode("utf-8"), "text/html; charset=utf-8", body=body)
             return
         if as_json:
             self._send(200, json.dumps(report.as_dict(), indent=2, ensure_ascii=False).encode("utf-8"), "application/json", body=body)

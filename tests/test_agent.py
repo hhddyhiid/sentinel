@@ -166,6 +166,15 @@ class TestSyntheticScenarios(unittest.TestCase):
         self.assertIsNotNone(report.assessment.by_code("R013"))
         self.assertEqual(validate_grounding(report.memo, report.ledger), [])
         self.assertTrue(report.memo)
+        # Every table row must carry an evidence id, even when every provider failed.
+        # (The Mint row is a base58 address and is allowed to stand alone.)
+        rows = [
+            line
+            for line in report.memo.splitlines()
+            if line.startswith("|") and "[E" not in line and "---" not in line
+        ]
+        allowed = ("| Item | Value", "| Metric | Value", "| Check | Result", "| Mint |")
+        self.assertEqual([line for line in rows if not line.startswith(allowed)], [])
 
     def test_seven_day_change_is_computed_when_the_field_is_absent(self):
         market = market_payload()

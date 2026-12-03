@@ -44,6 +44,14 @@ class TestWebDemo(unittest.TestCase):
         self.assertIn("BONK", body)
         self.assertIn("What do I actually know", body)
 
+    def test_landing_says_which_mints_the_offline_server_can_answer(self):
+        """P1-3: the form used to invite any mint while only two had answers."""
+        status, _, body = self.get("/")
+        self.assertEqual(status, 200)
+        self.assertIn("Offline demo", body)
+        self.assertIn("the only mints this offline server can answer", body)
+        self.assertIn("--allow-live", body)
+
     def test_scan_renders_the_memo_and_the_ledger(self):
         status, _, body = self.get(f"/scan?mint={BONK}")
         self.assertEqual(status, 200)
@@ -82,6 +90,15 @@ class TestWebDemo(unittest.TestCase):
         status, _, body = self.get("/scan?mint=" + "A" * 44)
         self.assertEqual(status, 404)
         self.assertIn("No memo could be produced", body)
+
+    def test_unknown_mint_page_offers_the_recorded_examples_and_live_mode(self):
+        """P1-3: a judge pasting a random mint must not hit a dead end."""
+        status, _, body = self.get("/scan?mint=" + "A" * 44)
+        self.assertEqual(status, 404)
+        self.assertIn("not in the recording", body)
+        self.assertIn("open the memo", body)
+        self.assertIn("--allow-live", body)
+        self.assertIn("python3 -m sentinel scan", body)
 
     def test_live_scans_are_refused_unless_enabled(self):
         status, _, body = self.get(f"/scan?mint={BONK}&mode=live")

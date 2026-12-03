@@ -65,7 +65,7 @@ flowchart TD
 |---|---|---|
 | Coingecko onchain endpoint returns 401/403 | the pool facts are fetched from the GeckoTerminal public API, labelled as such | `degraded  onchain.fallback` in the run log; every affected row cites GeckoTerminal |
 | `/coins/{id}` is throttled (429) | the market block is marked missing; price and 24h change fall back to the pool snapshot | `unavailable (RateLimited)` with the reason, not `$0` |
-| `getTokenLargestAccounts` is throttled or refused | concentration is not scored | data gap `R008`, top-10 row says `unavailable (RateLimited)` |
+| `getTokenLargestAccounts` is throttled or refused | concentration is not scored; the call is made once, because a per-method throttle does not clear by waiting out `Retry-After` | data gap `R008`, top-10 row says `unavailable (RateLimited)` |
 | the mint account cannot be read | authority is unknown, not "revoked" | data gap `R012`; grade capped at C |
 | nothing at all can be read | no rating is issued | `Verdict: not rated (N/A)` |
 

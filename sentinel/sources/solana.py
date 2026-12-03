@@ -8,7 +8,10 @@ transaction is ever created:
 * ``getTokenLargestAccounts``     - top token accounts (holder concentration)
 
 The public endpoint throttles individual methods, so a 429 is reported as
-``RateLimited`` and the agent records "unavailable" instead of guessing.
+``RateLimited`` and the agent records "unavailable" instead of guessing.  That
+call is made once (``JSON_RPC_RETRY_POLICY``): a method-level throttle does not
+clear by waiting out its ``Retry-After``, so retrying only turns a degraded
+memo into a slow one.
 """
 
 from __future__ import annotations
@@ -18,7 +21,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from ..errors import RateLimited, RpcError
-from ..transport import HttpResponse, Transport
+from ..transport import HttpResponse, JSON_RPC_RETRY_POLICY, Transport
 
 
 @dataclass
@@ -63,6 +66,7 @@ class SolanaRpcClient:
             self.settings.solana_rpc_url,
             {"Content-Type": "application/json", "Accept": "application/json"},
             payload,
+            policy=JSON_RPC_RETRY_POLICY,
         )
         if resp.status >= 400:
             if resp.status == 429:

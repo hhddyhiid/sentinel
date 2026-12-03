@@ -350,7 +350,22 @@ class DueDiligenceAgent:
             return "geckoterminal"
         except (RateLimited, HttpError) as exc:
             steps.append(Step("onchain.fallback", "failed", f"GeckoTerminal also failed: {type(exc).__name__}", "GeckoTerminal"))
-            self._mark(ledger, "holders.count", "Holder count", None, "int", "CoinGecko / GeckoTerminal", "/onchain/tokens/{address}", now_iso(self.clock), reason="onchain provider unavailable")
+            now = now_iso(self.clock)
+            self._mark(ledger, "holders.count", "Holder count", None, "int", "CoinGecko / GeckoTerminal", "/onchain/tokens/{address}", now, reason="onchain provider unavailable")
+            # Both providers are down, so the reserve row gets a named gap too: the
+            # memo's rule is that every row carries an evidence id, and "not
+            # recorded in this run" (no id) is how that rule used to break here.
+            self._mark(
+                ledger,
+                "onchain.reserve_usd",
+                "Total reserve (token endpoint)",
+                None,
+                "usd_compact",
+                "CoinGecko / GeckoTerminal",
+                "/onchain/tokens/{address}",
+                now,
+                reason="onchain provider unavailable",
+            )
             return "none"
 
     def _record_onchain_token(self, ledger: EvidenceLedger, token: dict[str, Any], source: str, meta, facts: Facts) -> None:

@@ -120,7 +120,14 @@ def page(title: str, body: str) -> str:
     )
 
 
+def _example_links(examples: Iterable) -> str:
+    return " ".join(
+        f'<a href="/scan?mint={_e(r.mint)}&amp;mode=demo">{_e(r.symbol)}</a>' for r in examples
+    )
+
+
 def render_landing(examples: Iterable, fixtures_label: str, live_enabled: bool) -> str:
+    examples = list(examples)
     rows = []
     for report in examples:
         rows.append(
@@ -133,12 +140,25 @@ def render_landing(examples: Iterable, fixtures_label: str, live_enabled: bool) 
             f"<td><a href=\"/scan?mint={_e(report.mint)}&amp;mode=demo\">open</a></td>"
             "</tr>"
         )
-    live_note = (
-        "<p class=\"small\">Live mode is enabled on this server: a scan calls CoinGecko, GeckoTerminal and a public Solana RPC "
-        "and may take a few seconds or degrade under rate limits.</p>"
-        if live_enabled
-        else "<p class=\"small\">This server answers from the recorded scenario only. Start it with <code>--allow-live</code> to scan real mints.</p>"
-    )
+    names = ", ".join(_e(r.symbol) for r in examples) or "none"
+    if live_enabled:
+        placeholder = "Solana mint address (base58, 32-44 characters)"
+        live_note = (
+            "<p class=\"small\">Live mode is enabled on this server: a scan calls CoinGecko, GeckoTerminal and a public Solana RPC "
+            "and may take a few seconds or degrade under rate limits.</p>"
+        )
+        examples_line = f"<p class=\"examples\">Recorded examples ({names}): {_example_links(examples)}</p>"
+    else:
+        placeholder = f"Offline demo: only {names} answer here"
+        live_note = (
+            f"<p class=\"small\"><b>Offline demo.</b> This server replays the recorded scenario only, so it can answer "
+            f"for <b>{names}</b> and nothing else: any other mint gets a page saying it is not in the recording, with the same "
+            f"links. To scan an arbitrary mint, start the server with <code>--allow-live</code> or run "
+            f"<code>python3 -m sentinel scan --mint &lt;address&gt;</code> in the CLI.</p>"
+        )
+        examples_line = (
+            f"<p class=\"examples\">Recorded examples (the only mints this offline server can answer): {_example_links(examples)}</p>"
+        )
     body = f"""
 <h1>What do I actually know about this token?</h1>
 <p class="lede">Sentinel reads the mint account, the deepest pool and the market summary, then prints a memo in which
@@ -147,12 +167,10 @@ every figure carries the request that produced it. When a source refuses or thro
 <div class="card">
   <h2 style="margin-top:0">Scan a mint</h2>
   <form class="scan" method="get" action="/scan">
-    <div class="field"><span class="ph">Solana mint address (base58, 32-44 characters)</span><input type="text" name="mint" aria-label="Solana mint address" placeholder="Solana mint address (base58, 32-44 characters)" spellcheck="false"></div>
+    <div class="field"><span class="ph">{_e(placeholder)}</span><input type="text" name="mint" aria-label="Solana mint address" placeholder="{_e(placeholder)}" spellcheck="false"></div>
     <button type="submit">Scan</button>
   </form>
-  <p class="examples">Recorded examples:
-    {' '.join(f'<a href="/scan?mint={_e(r.mint)}&amp;mode=demo">{_e(r.symbol)}</a>' for r in examples)}
-  </p>
+  {examples_line}
   <p class="small">Scenario in use: <code>{_e(fixtures_label)}</code>.</p>
   {live_note}
 </div>
@@ -299,4 +317,34 @@ def render_error(message: str, detail: str = "") -> str:
 </div>
 """
     return page("Sentinel - scan error", body)
+
+
+def render_offline_miss(examples: Iterable, fixtures_label: str, mint: str = "") -> str:
+    """A mint the recording has no answers for: say so, and show the way out."""
+    examples = list(examples)
+    rows = "".join(
+        "<tr>"
+        f"<td><b>{_e(r.symbol)}</b></td>"
+        f"<td class=\"mono\">{_e(r.mint)}</td>"
+        f"<td><a href=\"/scan?mint={_e(r.mint)}&amp;mode=demo\">open the memo</a></td>"
+        "</tr>"
+        for r in examples
+    )
+    body = f"""
+<h1>No memo could be produced for that mint.</h1>
+<div class="card">
+  <p>This demo server is running <b>offline</b> against the recorded scenario <code>{_e(fixtures_label)}</code>,
+  so it only has recorded answers for the mints below. {f'<span class="mono small">{_e(mint)}</span> is not one of them.' if mint else ''}</p>
+  <table>
+    <tr><th>Token</th><th>Mint</th><th></th></tr>
+    {rows}
+  </table>
+  <p class="small" style="margin-top:14px"><b>To scan any other mint</b>, either restart the server with
+  <code>python3 -m sentinel serve --allow-live</code>, or run
+  <code>python3 -m sentinel scan --mint &lt;address&gt;</code> in the CLI. Both call the live APIs; a run takes a few
+  seconds and may degrade under rate limits, in which case the memo names the source that was unavailable.</p>
+  <p><a href="/">&larr; back to the scans</a></p>
+</div>
+"""
+    return page("Sentinel - not in the recording", body)
 

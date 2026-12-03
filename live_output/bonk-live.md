@@ -1,6 +1,6 @@
 # Bonk (BONK) - token due diligence
 
-**Verdict: grade A** - no material risk flags. Risk score 0/100 [E29].
+**Verdict: grade A** - no material risk flags, though 2 data gaps remain. Risk score 0/100 [E29].
 
 Scanned 2026-12-03T06:23:15Z on `solana`.
 

@@ -30,7 +30,7 @@ $ python3 -m sentinel scan --mint DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
 ```bash
 python3 -m sentinel demo     # replays the recorded scenario -> demo_output/
 python3 -m sentinel serve    # read-only web demo on http://127.0.0.1:8765/
-python3 -m unittest discover -s tests -t .   # 121 tests, offline
+python3 -m unittest discover -s tests -t .   # 129 tests, offline
 ```
 
 Python 3.10+. `requests` is used when present and `urllib` otherwise; nothing else is required.
@@ -40,9 +40,9 @@ Python 3.10+. `requests` is used when present and `urllib` otherwise; nothing el
 | `scan --mint <addr>` | one due-diligence memo for one mint (markdown, or `--json` for the whole ledger) |
 | `brief --mint A --mint B` | the same scans ranked worst-first, as a daily brief |
 | `scout --limit 5` | pulls the newest Solana pools and scans their base tokens — the agent picks its own targets |
-| `serve` | the single-page read-only demo (form → memo → evidence table → run log) |
+| `serve` | the single-page read-only demo (form → memo → evidence table → run log); offline it answers the two recorded mints and says so, with links, for anything else |
 | `doctor` | effective configuration and provider reachability, without crashing on a healthy node |
-| `demo` | replays the bundled scenario, including a 401 and a 429; the `Scanned` timestamp in the committed memos is the moment the scenario was recorded |
+| `demo` | replays the bundled scenario, including a 401 and a 429; the only line that changes between runs is `Scanned`, which is when you ran it (`live_output/bonk-live.md`, in contrast, is replay-pinned to its capture and a test keeps it that way) |
 | `backtest --cases …` | per-rule precision/recall over the recorded case file |
 
 ## What the demo page shows
@@ -100,7 +100,9 @@ from the chain over JSON-RPC — read-only, no wallet, no key, no transaction:
 
 The public endpoint throttles that last method per-method (`429 Too many requests for a specific
 RPC call`), which is a normal state, not an edge case: the run keeps going and the memo prints
-`unavailable (RateLimited)` for concentration rather than a silent zero.
+`unavailable (RateLimited)` for concentration rather than a silent zero. That call is made **once**:
+a method-level throttle does not clear by waiting out its `Retry-After`, so retrying only turns a
+degraded memo into a slow one.
 
 ## Grounding: the evidence ledger
 
@@ -188,7 +190,9 @@ degraded  solana.holders      largest-account read failed: RateLimited
 
 Four of eight steps degraded and the memo still printed — that is the property the track asks
 about ("does it act reliably on its own?"). The committed copy of that run is
-`live_output/bonk-live.md`, and the exchange is replayable from `fixtures/live-bonk.json`.
+`live_output/bonk-live.md`: `python3 scripts/regenerate_live_output.py` reproduces it byte for byte
+from the recording (the clock is pinned to the capture's `recorded_at`), and `tests/test_artifacts.py`
+fails if the two ever drift apart.
 
 ## Backtest
 
@@ -213,7 +217,7 @@ the other direction: tokens still near their high with a live mint or freeze aut
 
 ```bash
 $ python3 -m unittest discover -s tests -t .
-Ran 121 tests in 0.70s
+Ran 129 tests in 0.75s
 OK
 ```
 
@@ -221,7 +225,7 @@ Everything runs offline against recorded or hand-built payloads:
 
 | File | What it pins down |
 |---|---|
-| `test_transport.py` | retry/backoff, `Retry-After`, 429 vs 5xx, URL normalisation, JSON-RPC replay keyed on method+params, fixture-miss diagnostics, recorder round-trip |
+| `test_transport.py` | retry/backoff, `Retry-After`, 429 vs 5xx, the per-call retry policy (an RPC 429 is attempted once), URL normalisation, JSON-RPC replay keyed on method+params, fixture-miss diagnostics, recorder round-trip |
 | `test_coingecko.py` | contract resolution incl. `404` → unlisted, `401` → `PlanNotAllowed`, throttle handling, absent-field tolerance, chart parsing, onchain pool flattening |
 | `test_solana.py` | `jsonParsed` mint info, null vs live authorities, non-mint accounts, 429 → `RateLimited`, **`getHealth` answering `"ok"`** |
 | `test_evidence.py` | formatting for every unit, ledger identity rules, orphan citations, fabricated-number detection |
@@ -230,6 +234,7 @@ Everything runs offline against recorded or hand-built payloads:
 | `test_cli.py` | scan/brief/demo/doctor exit codes and artefacts, **`--strict` → exit 3**, doctor on a healthy node |
 | `test_web.py` | the served page: memo, ledger, JSON, security headers, bad mint → 400, live scans refused without `--allow-live` |
 | `test_backtest.py` | label thresholds, fact reconstruction, precision/recall arithmetic, report rendering |
+| `test_artifacts.py` | the committed `live_output` memo still equals a fresh replay of its recording; two replays of the same scenario with the same clock are byte-identical |
 
 ## Architecture
 
@@ -254,6 +259,9 @@ The full diagram, the degradation ladder and the two invariants are in
 - **Read-only.** No wallet, no key, no signature, no transaction — `scan` cannot move a token.
   The web demo only answers `GET`, stores nothing, and refuses live scans unless started with
   `--allow-live`.
+- **The offline demo says what it cannot do.** With `--allow-live` off it replays two recorded
+  mints; the landing page names them, and any other mint gets a page that says it is not in the
+  recording and offers the two examples plus the two ways to scan for real. No dead-end 404.
 - **The API key never leaves the process.** It is read from the environment, never written to a
   memo, a JSON file or a page; `doctor` prints `"set"` / `"not set"` and nothing else.
 - **The data can lie.** A token can call itself `USDC`, wash-trade its own pool, or list a pool it
@@ -281,13 +289,24 @@ The full diagram, the degradation ladder and the two invariants are in
 
 ## Numbers
 
-- Four sources, four browser tabs and a spreadsheet → **one command, about four seconds**, and the
-  same answer twice.
+- Four sources, four browser tabs and a spreadsheet → **one command, about a second**, and the
+  same answer twice. Measured on 2026-12-03 (public plan, public RPC, BONK): **0.75 s and 0.94 s**
+  for two consecutive live scans.
 - A memo is **~1.2 KB of markdown** plus a JSON audit trail; the whole pipeline is **~3,600 lines
   of Python**, standard library only.
-- **121 tests, no network**, 0.7 s: the suite is fast enough to run before every commit.
-- A live scan costs **4–6 HTTP calls** when the key-gated endpoints are unavailable (one fewer
-  now that the contract answer supplies the market block), and 2–3 more with an Analyst key.
+- **129 tests, no network**, 0.75 s: the suite is fast enough to run before every commit.
+- A live scan costs **7 HTTP calls** when the key-gated endpoints are unavailable — the contract
+  lookup, `/onchain/tokens` (401), GeckoTerminal token and pools, then `getAccountInfo`,
+  `getTokenSupply` and `getTokenLargestAccounts`. (v2 said "4–6"; measured, it was 7 then too.)
+  With an Analyst key it is **6–8**: the onchain endpoints replace the two GeckoTerminal calls, and
+  `/coins/{id}` plus a chart call are added only when the contract answer has no market block.
+- **Where the seconds go is throttling, not the pipeline.** Coingecko's public plan answers a 429
+  with `Retry-After`; Sentinel honours it (bounded at 60 s), so a scan taken during a throttle can
+  take a minute — **63.9 s** measured — and still produces the same memo. The public RPC's 429 is
+  different: it is per method, it does not clear by waiting, and v2 retried it four times, adding
+  **~30 s** to every scan (30.8 s in the independent review, 31.1 s reproduced here) before printing
+  `unavailable (RateLimited)` anyway. Now that call is made once: **31.1 s → 0.9 s** on the same
+  machine, same conditions, byte-identical memo (`unavailable (RateLimited)` gap included).
 
 ## Layout
 
@@ -305,8 +324,9 @@ sentinel/
   sources/       coingecko.py, geckoterminal.py, solana.py
 fixtures/        recorded scenarios (demo + one live capture) and their notes
 backtest/        cases.json and report.md, plus the collection cache
-scripts/         build_backtest.py, render_screens.py, render_architecture.py, record_fixtures.py
-tests/           121 tests, no network
+scripts/         build_backtest.py, render_screens.py, render_architecture.py, record_fixtures.py,
+                 regenerate_live_output.py (replays the live capture into live_output/)
+tests/           129 tests, no network
 docs/            ARCHITECTURE, DEMO_SCRIPT, ROADMAP, assets/ (real renders, not text on black)
 ```
 

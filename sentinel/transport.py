@@ -4,6 +4,12 @@
 * ``FixtureTransport``  - replays recorded responses (offline demo and tests).
 * ``RecordingTransport``- wraps another transport and writes what it saw.
 
+A caller may pass a ``RetryPolicy`` for one logical request.  That exists
+because the two kinds of upstream answer to a 429 differently: a REST API
+throttles per minute and its ``Retry-After`` is worth obeying, while the public
+Solana RPC throttles *per method* and retrying the same method four times just
+spends half a minute to fail again.
+
 Everything above this layer talks to a ``Transport`` and never to a socket, so
 the whole agent can be exercised offline and deterministically.
 """
@@ -22,6 +28,23 @@ from typing import Any, Callable, Mapping, Protocol
 from .errors import FixtureMissing, HttpError, PlanNotAllowed, RateLimited
 
 JSON = Any
+
+
+@dataclass(frozen=True)
+class RetryPolicy:
+    """Per-request retry settings.  ``None`` keeps the transport's own setting."""
+
+    retries: int | None = None
+    retry_429: bool = True
+    retry_after_cap: float = 60.0
+
+
+DEFAULT_RETRY_POLICY = RetryPolicy()
+
+#: A JSON-RPC 429 is per *method* ("Too many requests for a specific RPC call")
+#: and does not clear by waiting, so the call is made once and the run records
+#: ``unavailable (RateLimited)`` instead of sleeping out the Retry-After.
+JSON_RPC_RETRY_POLICY = RetryPolicy(retry_429=False, retry_after_cap=2.0)
 
 
 def normalize_url(url: str) -> str:
@@ -52,7 +75,14 @@ class HttpResponse:
 
 
 class Transport(Protocol):
-    def request(self, method: str, url: str, headers: Mapping[str, str], json_body: JSON | None = None) -> HttpResponse:
+    def request(
+        self,
+        method: str,
+        url: str,
+        headers: Mapping[str, str],
+        json_body: JSON | None = None,
+        policy: RetryPolicy | None = None,
+    ) -> HttpResponse:
         ...
 
 
@@ -105,22 +135,33 @@ class RequestsTransport:
         except Exception:  # requests is optional
             return _UrllibSession()
 
-    def request(self, method: str, url: str, headers: Mapping[str, str], json_body: JSON | None = None) -> HttpResponse:
+    def request(
+        self,
+        method: str,
+        url: str,
+        headers: Mapping[str, str],
+        json_body: JSON | None = None,
+        policy: RetryPolicy | None = None,
+    ) -> HttpResponse:
+        policy = policy or DEFAULT_RETRY_POLICY
+        retries = self.retries if policy.retries is None else policy.retries
         data = None
         hdrs = dict(headers)
         if json_body is not None:
             data = json.dumps(json_body).encode("utf-8")
             hdrs.setdefault("Content-Type", "application/json")
         last: HttpResponse | None = None
-        for attempt in range(self.retries + 1):
+        for attempt in range(retries + 1):
             status, body, resp_headers = self.session.request(method, url, hdrs, data)
             last = HttpResponse(status=status, body=body, headers=resp_headers, url=url)
             if status not in self.RETRY_STATUS:
                 return last
-            if attempt == self.retries:
+            if status == 429 and not policy.retry_429:
+                break
+            if attempt == retries:
                 break
             wait = self._retry_after(resp_headers) or (self.backoff * (2**attempt))
-            self._sleep(min(wait, 60.0))
+            self._sleep(min(wait, policy.retry_after_cap))
         assert last is not None
         if last.status == 429:
             raise RateLimited(last.status, url, last.text[:300])
@@ -156,6 +197,7 @@ class FixtureTransport:
 
     def __init__(self, responses: list[dict], name: str = "scenario") -> None:
         self.name = name
+        self.recorded_at: str | None = None
         self._exact: dict[tuple[str, str, str | None], dict] = {}
         self._by_url: dict[tuple[str, str], list[dict]] = {}
         for item in responses:
@@ -169,9 +211,18 @@ class FixtureTransport:
     def from_file(cls, path: str) -> "FixtureTransport":
         with open(path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
-        return cls(data.get("responses", []), name=data.get("name", os.path.basename(path)))
+        transport = cls(data.get("responses", []), name=data.get("name", os.path.basename(path)))
+        transport.recorded_at = data.get("recorded_at")
+        return transport
 
-    def request(self, method: str, url: str, headers: Mapping[str, str], json_body: JSON | None = None) -> HttpResponse:
+    def request(
+        self,
+        method: str,
+        url: str,
+        headers: Mapping[str, str],
+        json_body: JSON | None = None,
+        policy: RetryPolicy | None = None,  # noqa: ARG002 - replay has nothing to retry
+    ) -> HttpResponse:
         method = method.upper()
         normalized = normalize_url(url)
         self.calls.append((method, normalized))
@@ -201,9 +252,16 @@ class RecordingTransport:
         self.responses: list[dict] = []
         self.recorded_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
-    def request(self, method: str, url: str, headers: Mapping[str, str], json_body: JSON | None = None) -> HttpResponse:
+    def request(
+        self,
+        method: str,
+        url: str,
+        headers: Mapping[str, str],
+        json_body: JSON | None = None,
+        policy: RetryPolicy | None = None,
+    ) -> HttpResponse:
         try:
-            resp = self.inner.request(method, url, headers, json_body)
+            resp = self.inner.request(method, url, headers, json_body, policy=policy)
         except HttpError as exc:  # keep error answers replayable too
             error_entry = {"method": method.upper(), "url": url, "status": exc.status, "body": _safe_json(exc.body)}
             if json_body is not None:

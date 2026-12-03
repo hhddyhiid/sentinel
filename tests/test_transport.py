@@ -8,8 +8,10 @@ import unittest
 from sentinel.errors import FixtureMissing, HttpError, RateLimited
 from sentinel.transport import (
     FixtureTransport,
+    JSON_RPC_RETRY_POLICY,
     RecordingTransport,
     RequestsTransport,
+    RetryPolicy,
     normalize_url,
 )
 from tests.support import FakeSession, json_response, rpc
@@ -57,6 +59,32 @@ class TestRequestsTransport(unittest.TestCase):
         with self.assertRaises(HttpError) as ctx:
             transport.request("GET", "https://x.test/a", {})
         self.assertEqual(ctx.exception.status, 503)
+
+    def test_the_json_rpc_policy_does_not_retry_a_429(self):
+        """P1-1: a per-method RPC throttle used to cost ~10 s x 4 before failing."""
+        sleeps: list[float] = []
+        session = FakeSession([json_response({}, 429, {"Retry-After": "10"})])
+        transport = RequestsTransport(retries=3, backoff=1.5, sleep=sleeps.append, session=session)
+        with self.assertRaises(RateLimited):
+            transport.request("POST", "https://rpc.test", {}, {"jsonrpc": "2.0"}, policy=JSON_RPC_RETRY_POLICY)
+        self.assertEqual(session.calls, [("POST", "https://rpc.test")])  # one attempt, no wait
+        self.assertEqual(sleeps, [])
+
+    def test_the_json_rpc_policy_still_retries_a_server_error_and_caps_the_wait(self):
+        sleeps: list[float] = []
+        session = FakeSession([json_response({}, 503, {"Retry-After": "30"}), json_response({"ok": True})])
+        transport = RequestsTransport(retries=1, backoff=1.5, sleep=sleeps.append, session=session)
+        resp = transport.request("POST", "https://rpc.test", {}, {}, policy=JSON_RPC_RETRY_POLICY)
+        self.assertEqual(resp.status, 200)
+        self.assertEqual(sleeps, [2.0])  # Retry-After 30 capped by the policy
+
+    def test_a_policy_can_ask_for_more_attempts_than_the_default(self):
+        sleeps: list[float] = []
+        session = FakeSession([json_response({}, 429), json_response({}, 429), json_response({}, 429), json_response({"ok": True})])
+        transport = RequestsTransport(retries=1, backoff=0.0, sleep=sleeps.append, session=session)
+        resp = transport.request("GET", "https://x.test/a", {}, policy=RetryPolicy(retries=3))
+        self.assertEqual(resp.status, 200)
+        self.assertEqual(len(session.calls), 4)
 
 
 class TestFixtureTransport(unittest.TestCase):

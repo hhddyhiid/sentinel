@@ -1,0 +1,1044 @@
+{
+ "collected_at": "2026-12-03T06:22:05Z",
+ "label_rule": {
+  "collapsed": "current price <= -90% from all-time high (Coingecko markets)",
+  "survived": "current price >= -35% from all-time high",
+  "ambiguous": "in between; excluded from precision/recall",
+  "unlabelled": "no Coingecko all-time high for this mint"
+ },
+ "sample_rule": "coins whose only platform is Solana, stablecoins and receipt tokens removed, most and least drawn-down halves",
+ "cases": [
+  {
+   "mint": "4LLbsb5ReP3yEtYzmXewyGjcir5uXtKFURtaEUVC2AHs",
+   "coin_id": "parcl",
+   "symbol": "PRCL",
+   "name": "Parcl",
+   "observed_at": "2026-12-03T06:08:38Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#parcl",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/4LLbsb5ReP3yEtYzmXewyGjcir5uXtKFURtaEUVC2AHs",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/4LLbsb5ReP3yEtYzmXewyGjcir5uXtKFURtaEUVC2AHs/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.00478845,
+    "market_cap_usd": 4373153,
+    "change_24h_pct": 6.08306,
+    "volume_24h_usd": 118264
+   },
+   "price_ath_change_pct": -99.35024,
+   "label": "collapsed",
+   "reserve_provider_usd": 122999.87370069134,
+   "holders": null,
+   "main_pool": {
+    "address": "HY1p1AC2bUmgZiSAZHpkYKs6RbA1hZxf2Sr3xSPcsdAP",
+    "reserve_usd": 117600.0859,
+    "volume_24h_usd": 0.0,
+    "age_hours": 15406.97,
+    "buys": 0,
+    "sells": 0,
+    "traders": null
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": true,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "D",
+   "_score": 40.0
+  },
+  {
+   "mint": "5MAYDfq5yxtudAhtfyuMBuHZjgAbaS9tbEyEQYAhDS5y",
+   "coin_id": "access-protocol",
+   "symbol": "ACS",
+   "name": "Access Protocol",
+   "observed_at": "2026-12-03T06:08:38Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#access-protocol",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/5MAYDfq5yxtudAhtfyuMBuHZjgAbaS9tbEyEQYAhDS5y",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/5MAYDfq5yxtudAhtfyuMBuHZjgAbaS9tbEyEQYAhDS5y/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.00012283,
+    "market_cap_usd": 6896952,
+    "change_24h_pct": -0.28148,
+    "volume_24h_usd": 109566
+   },
+   "price_ath_change_pct": -99.54303,
+   "label": "collapsed",
+   "reserve_provider_usd": 3676.5493752525017,
+   "holders": null,
+   "main_pool": {
+    "address": "Go1hKVCy6mJA5usvHNV74KjkexXG2AUporDMeda5icmb",
+    "reserve_usd": 1882.6249,
+    "volume_24h_usd": 520.3068318377,
+    "age_hours": 29919.44,
+    "buys": 26,
+    "sells": 44,
+    "traders": 40
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": true,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "D",
+   "_score": 74.7
+  },
+  {
+   "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "coin_id": "official-trump",
+   "symbol": "TRUMP",
+   "name": "Official Trump",
+   "observed_at": "2026-12-03T06:18:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#official-trump",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.770646,
+    "market_cap_usd": 226468143,
+    "change_24h_pct": -5.53927,
+    "volume_24h_usd": 126447030
+   },
+   "price_ath_change_pct": -98.95051,
+   "label": "collapsed",
+   "reserve_provider_usd": 4349511.389842723,
+   "holders": null,
+   "main_pool": {
+    "address": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
+    "reserve_usd": 3537746.8979,
+    "volume_24h_usd": 2044712.89359735,
+    "age_hours": 16415.45,
+    "buys": 3178,
+    "sells": 3500,
+    "traders": 551
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "7BgBvyjrZX1YKz4oh9mjb8ZScatkkwb8DzFx7LoiVkM3",
+   "coin_id": "slerf",
+   "symbol": "SLERF",
+   "name": "Slerf [OLD]",
+   "observed_at": "2026-12-03T06:18:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#slerf",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/7BgBvyjrZX1YKz4oh9mjb8ZScatkkwb8DzFx7LoiVkM3",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/7BgBvyjrZX1YKz4oh9mjb8ZScatkkwb8DzFx7LoiVkM3/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.01321397,
+    "market_cap_usd": 6606956,
+    "change_24h_pct": -6.66371,
+    "volume_24h_usd": 140.28
+   },
+   "price_ath_change_pct": -98.98728,
+   "label": "collapsed",
+   "reserve_provider_usd": 6671223.313672532,
+   "holders": null,
+   "main_pool": {
+    "address": "AgFnRLUScRD2E4nWQxW73hdbSN7eKEUb2jHX7tx9YTYc",
+    "reserve_usd": 11481049.0554,
+    "volume_24h_usd": 150.5152070136,
+    "age_hours": 23759.44,
+    "buys": 13,
+    "sells": 19,
+    "traders": 29
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1",
+   "coin_id": "catwifhat-2",
+   "symbol": "$CWIF",
+   "name": "catwifhat",
+   "observed_at": "2026-12-03T06:08:38Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#catwifhat-2",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 1.1984e-08,
+    "market_cap_usd": 11983036,
+    "change_24h_pct": 2.22801,
+    "volume_24h_usd": 1739.32
+   },
+   "price_ath_change_pct": -99.46587,
+   "label": "collapsed",
+   "reserve_provider_usd": 122268.10954883348,
+   "holders": null,
+   "main_pool": {
+    "address": "4G2u4fo1iLCu7kvbiaiNSdA9GtbAPbfj7kR6vaDsCQcy",
+    "reserve_usd": 223892.0822,
+    "volume_24h_usd": 150.0595418849,
+    "age_hours": 24404.03,
+    "buys": 3,
+    "sells": 15,
+    "traders": 17
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 6.0
+  },
+  {
+   "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+   "coin_id": "dogwifjob",
+   "symbol": "JOB",
+   "name": "DogWifJob",
+   "observed_at": "2026-12-03T06:15:25Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#dogwifjob",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.00624973,
+    "market_cap_usd": 6087869,
+    "change_24h_pct": 74.90436,
+    "volume_24h_usd": 2081757
+   },
+   "price_ath_change_pct": -19.89666,
+   "label": "survived",
+   "reserve_provider_usd": 142255.42755154363,
+   "holders": null,
+   "main_pool": {
+    "address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+    "reserve_usd": 281911.0132,
+    "volume_24h_usd": 1565898.61145731,
+    "age_hours": 875.04,
+    "buys": 10764,
+    "sells": 10537,
+    "traders": 1028
+   },
+   "pool_count": 17,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump",
+   "coin_id": "fwog",
+   "symbol": "FWOG",
+   "name": "Fwog",
+   "observed_at": "2026-12-03T06:05:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#fwog",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.00288858,
+    "market_cap_usd": 2817947,
+    "change_24h_pct": -6.33863,
+    "volume_24h_usd": 1019145
+   },
+   "price_ath_change_pct": -99.6077,
+   "label": "collapsed",
+   "reserve_provider_usd": 2212103.211463503,
+   "holders": null,
+   "main_pool": {
+    "address": "6WWQ576Q72tT2ZxGs71tn4SYYGQUWNaDFyPMgTUNeV88",
+    "reserve_usd": 1420485.9101,
+    "volume_24h_usd": 0.0,
+    "age_hours": 18861.5,
+    "buys": 0,
+    "sells": 0,
+    "traders": null
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "AiXxRGmRc5oDiFXbEeRX9obPpr3Zir7rks1ef2NjddiF",
+   "coin_id": "ai-xovia",
+   "symbol": "AIX",
+   "name": "AI XOVIA",
+   "observed_at": "2026-12-03T06:08:38Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#ai-xovia",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/AiXxRGmRc5oDiFXbEeRX9obPpr3Zir7rks1ef2NjddiF",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/AiXxRGmRc5oDiFXbEeRX9obPpr3Zir7rks1ef2NjddiF/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.196439,
+    "market_cap_usd": 19643817,
+    "change_24h_pct": 0.42838,
+    "volume_24h_usd": 608.97
+   },
+   "price_ath_change_pct": -99.56345,
+   "label": "collapsed",
+   "reserve_provider_usd": 623664.8977410572,
+   "holders": null,
+   "main_pool": {
+    "address": "3w7GQn6bNG1BSjPqwWWM2dKYneaKMZzLeHLk2b4GTPGe",
+    "reserve_usd": 742718.0045,
+    "volume_24h_usd": 0.0,
+    "age_hours": 4687.76,
+    "buys": 0,
+    "sells": 0,
+    "traders": null
+   },
+   "pool_count": 10,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "BJUP7hZoN8GFunH3ucrdBjuphyz2Ryg1R8pt3D4tm6wZ",
+   "coin_id": "tina",
+   "symbol": "TINA",
+   "name": "TINA",
+   "observed_at": "2026-12-03T06:15:25Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#tina",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/BJUP7hZoN8GFunH3ucrdBjuphyz2Ryg1R8pt3D4tm6wZ",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/BJUP7hZoN8GFunH3ucrdBjuphyz2Ryg1R8pt3D4tm6wZ/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.00228183,
+    "market_cap_usd": 11409072,
+    "change_24h_pct": -7.28678,
+    "volume_24h_usd": 63719
+   },
+   "price_ath_change_pct": -14.37745,
+   "label": "survived",
+   "reserve_provider_usd": null,
+   "holders": null,
+   "main_pool": {
+    "address": null,
+    "reserve_usd": null,
+    "volume_24h_usd": null,
+    "age_hours": null,
+    "buys": null,
+    "sells": null,
+    "traders": null
+   },
+   "pool_count": 0,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "BNpRagRShfkNd9hg3QRDWuJADH7j187jViNTnHMvhWL5",
+   "coin_id": "ozapay",
+   "symbol": "OZA",
+   "name": "Ozapay",
+   "observed_at": "2026-12-03T06:12:12Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#ozapay",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/BNpRagRShfkNd9hg3QRDWuJADH7j187jViNTnHMvhWL5",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/BNpRagRShfkNd9hg3QRDWuJADH7j187jViNTnHMvhWL5/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.088181,
+    "market_cap_usd": 80208613,
+    "change_24h_pct": -2.15435,
+    "volume_24h_usd": 511.15
+   },
+   "price_ath_change_pct": -6.33177,
+   "label": "survived",
+   "reserve_provider_usd": 23634.298144701417,
+   "holders": null,
+   "main_pool": {
+    "address": "2XhMZWoWyYXF6nkHWGFUbvcRQ1uX1EWTyL43qhzp1EgM",
+    "reserve_usd": 46003.4247,
+    "volume_24h_usd": 528.924481343,
+    "age_hours": 674.63,
+    "buys": 8,
+    "sells": 4,
+    "traders": 8
+   },
+   "pool_count": 2,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "B",
+   "_score": 18.4
+  },
+  {
+   "mint": "BwB3tNH92jKw6naNGDYDbDwRo8bvYxZVvZjRZRcoWR2h",
+   "coin_id": "obligate-trade-finance-yield",
+   "symbol": "OTFY",
+   "name": "Obligate Trade Finance Yield",
+   "observed_at": "2026-12-03T06:08:38Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#obligate-trade-finance-yield",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/BwB3tNH92jKw6naNGDYDbDwRo8bvYxZVvZjRZRcoWR2h",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/BwB3tNH92jKw6naNGDYDbDwRo8bvYxZVvZjRZRcoWR2h/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 1.032,
+    "market_cap_usd": 26295783,
+    "change_24h_pct": -0.00774,
+    "volume_24h_usd": 70.74
+   },
+   "price_ath_change_pct": -0.03513,
+   "label": "survived",
+   "reserve_provider_usd": 63769.63679078173,
+   "holders": null,
+   "main_pool": {
+    "address": "7GzGBjKG8Y326tpiNQ83CA5oePy8qZqfXgz2dLBn7qyq",
+    "reserve_usd": 444552.4311,
+    "volume_24h_usd": 0.0,
+    "age_hours": 3020.1,
+    "buys": 0,
+    "sells": 0,
+    "traders": 0
+   },
+   "pool_count": 1,
+   "authorities": {
+    "mint": true,
+    "freeze": true,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "D",
+   "_score": 70.0
+  },
+  {
+   "mint": "CeK6k4BMmiqkxkzYAbQuUp3hrVFSHxuQ1LJXmNybc3vz",
+   "coin_id": "big-dog-fink",
+   "symbol": "BINK",
+   "name": "Big Dog Fink",
+   "observed_at": "2026-12-03T06:18:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#big-dog-fink",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/CeK6k4BMmiqkxkzYAbQuUp3hrVFSHxuQ1LJXmNybc3vz",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/CeK6k4BMmiqkxkzYAbQuUp3hrVFSHxuQ1LJXmNybc3vz/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 5.154e-05,
+    "market_cap_usd": 7677042,
+    "change_24h_pct": -6.65485,
+    "volume_24h_usd": 205.12
+   },
+   "price_ath_change_pct": -99.00205,
+   "label": "collapsed",
+   "reserve_provider_usd": 201069.12148123942,
+   "holders": null,
+   "main_pool": {
+    "address": "9Ah4ZpVRZdb2SeiLNbavAyLbAq3xXwKg6fmnLRSZ9FTM",
+    "reserve_usd": 381484.2587,
+    "volume_24h_usd": 218.4868079768,
+    "age_hours": 23760.57,
+    "buys": 0,
+    "sells": 2,
+    "traders": 1
+   },
+   "pool_count": 6,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 5.0
+  },
+  {
+   "mint": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+   "coin_id": "goatseus-maximus",
+   "symbol": "GOAT",
+   "name": "Goatseus Maximus",
+   "observed_at": "2026-12-03T06:18:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#goatseus-maximus",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.01134684,
+    "market_cap_usd": 11346568,
+    "change_24h_pct": -2.63226,
+    "volume_24h_usd": 1144523
+   },
+   "price_ath_change_pct": -99.16005,
+   "label": "collapsed",
+   "reserve_provider_usd": 1414644.7030723626,
+   "holders": null,
+   "main_pool": {
+    "address": "9Tb2ohu5P16BpBarqd3N27WnkF51Ukfs8Z1GzzLDxVZW",
+    "reserve_usd": 1050892.2913,
+    "volume_24h_usd": 45164.1334633195,
+    "age_hours": 18801.01,
+    "buys": 343,
+    "sells": 427,
+    "traders": 111
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+   "coin_id": "drift-protocol",
+   "symbol": "DRIFT",
+   "name": "Drift Protocol",
+   "observed_at": "2026-12-03T06:05:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#drift-protocol",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.01020072,
+    "market_cap_usd": 7488288,
+    "change_24h_pct": 0.51641,
+    "volume_24h_usd": 2094955
+   },
+   "price_ath_change_pct": -99.60831,
+   "label": "collapsed",
+   "reserve_provider_usd": 118539.78308294421,
+   "holders": null,
+   "main_pool": {
+    "address": "9UL3KPsFh8QsqEt3dA1rqeYSnR5EMhVfdkTTCpmYwxPh",
+    "reserve_usd": 82929.8792,
+    "volume_24h_usd": 0.0,
+    "age_hours": 12121.26,
+    "buys": 0,
+    "sells": 0,
+    "traders": null
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp",
+   "coin_id": "bonfida",
+   "symbol": "FIDA",
+   "name": "Bonfida",
+   "observed_at": "2026-12-03T06:05:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#bonfida",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.01260923,
+    "market_cap_usd": 12494617,
+    "change_24h_pct": -1.40499,
+    "volume_24h_usd": 1277279
+   },
+   "price_ath_change_pct": -99.93284,
+   "label": "collapsed",
+   "reserve_provider_usd": 22307.869493491904,
+   "holders": null,
+   "main_pool": {
+    "address": "9N6C4WCxWKk9f7URFFTpZmBQSH78vEkpy1rCC9ZTGiD",
+    "reserve_usd": 184030.7938,
+    "volume_24h_usd": 0.0,
+    "age_hours": 18042.69,
+    "buys": 0,
+    "sells": 0,
+    "traders": null
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+   "coin_id": "melania-meme",
+   "symbol": "MELANIA",
+   "name": "Melania Meme",
+   "observed_at": "2026-12-03T06:05:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#melania-meme",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.04785856,
+    "market_cap_usd": 47858321,
+    "change_24h_pct": -4.24906,
+    "volume_24h_usd": 4395391
+   },
+   "price_ath_change_pct": -99.63332,
+   "label": "collapsed",
+   "reserve_provider_usd": 5456649.868419526,
+   "holders": null,
+   "main_pool": {
+    "address": "9DiruRpjnAnzhn6ts5HGLouHtJrT1JGsPbXNYCrFz2ad",
+    "reserve_usd": 7028130.796,
+    "volume_24h_usd": 15407.1505598508,
+    "age_hours": 16377.68,
+    "buys": 27,
+    "sells": 164,
+    "traders": 73
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 6.0
+  },
+  {
+   "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+   "coin_id": "act-i-the-ai-prophecy",
+   "symbol": "ACT",
+   "name": "Act I The AI Prophecy",
+   "observed_at": "2026-12-03T06:18:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#act-i-the-ai-prophecy",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.00673614,
+    "market_cap_usd": 6387367,
+    "change_24h_pct": -2.38561,
+    "volume_24h_usd": 4605685
+   },
+   "price_ath_change_pct": -99.26763,
+   "label": "collapsed",
+   "reserve_provider_usd": 604001.2565839834,
+   "holders": null,
+   "main_pool": {
+    "address": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+    "reserve_usd": 961920.0913,
+    "volume_24h_usd": 173239.430070243,
+    "age_hours": 18594.69,
+    "buys": 2384,
+    "sells": 1679,
+    "traders": 163
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "J6MZ299GjaeEXMk7easK9NkpiRHKsmxnQDr2ZqiqVYUL",
+   "coin_id": "infinity-gaming",
+   "symbol": "$INF8",
+   "name": "Infinity Gaming",
+   "observed_at": "2026-12-03T06:12:12Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#infinity-gaming",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/J6MZ299GjaeEXMk7easK9NkpiRHKsmxnQDr2ZqiqVYUL",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/J6MZ299GjaeEXMk7easK9NkpiRHKsmxnQDr2ZqiqVYUL/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.249468,
+    "market_cap_usd": 49893554,
+    "change_24h_pct": -6.19626,
+    "volume_24h_usd": 138274
+   },
+   "price_ath_change_pct": -11.16803,
+   "label": "survived",
+   "reserve_provider_usd": 127.39452142627378,
+   "holders": null,
+   "main_pool": {
+    "address": "2dsx41pbyzWjk2uDu9SSjAVtZNFxHp8nwFQmQbvpqn69",
+    "reserve_usd": 296960.1811,
+    "volume_24h_usd": 0.0,
+    "age_hours": 12383.38,
+    "buys": 0,
+    "sells": 0,
+    "traders": null
+   },
+   "pool_count": 3,
+   "authorities": {
+    "mint": false,
+    "freeze": true,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "D",
+   "_score": 25.0
+  },
+  {
+   "mint": "MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u",
+   "coin_id": "magic-eden",
+   "symbol": "ME",
+   "name": "Magic Eden",
+   "observed_at": "2026-12-03T06:05:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#magic-eden",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.03301468,
+    "market_cap_usd": 21025967,
+    "change_24h_pct": -1.51759,
+    "volume_24h_usd": 2325548
+   },
+   "price_ath_change_pct": -99.80581,
+   "label": "collapsed",
+   "reserve_provider_usd": 540100.0914100375,
+   "holders": null,
+   "main_pool": {
+    "address": "BEsCTwG2Js3RimbepnzEyHD8jRAXeYnpnUcoJfweFm7y",
+    "reserve_usd": 355011.711,
+    "volume_24h_usd": 0.0,
+    "age_hours": 17011.77,
+    "buys": 0,
+    "sells": 0,
+    "traders": null
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "SHDWyBxihqiCj6YekG2GUr7wqKLeLAMK1gHZck9pL6y",
+   "coin_id": "genesysgo-shadow",
+   "symbol": "SHDW",
+   "name": "Shadow Token",
+   "observed_at": "2026-12-03T06:08:38Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#genesysgo-shadow",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/SHDWyBxihqiCj6YekG2GUr7wqKLeLAMK1gHZck9pL6y",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/SHDWyBxihqiCj6YekG2GUr7wqKLeLAMK1gHZck9pL6y/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.01997552,
+    "market_cap_usd": 3376924,
+    "change_24h_pct": 12.68669,
+    "volume_24h_usd": 314188
+   },
+   "price_ath_change_pct": -99.292,
+   "label": "collapsed",
+   "reserve_provider_usd": 668825.7809550995,
+   "holders": null,
+   "main_pool": {
+    "address": "25bQ6UzZpgFgnU7MqZdqM9Axi6oJunytRL2LgXruDWZB",
+    "reserve_usd": 598158.429,
+    "volume_24h_usd": 134199.570739031,
+    "age_hours": 20376.95,
+    "buys": 558,
+    "sells": 777,
+    "traders": 86
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+   "coin_id": "tensor",
+   "symbol": "TNSR",
+   "name": "Tensor",
+   "observed_at": "2026-12-03T06:18:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#tensor",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.01779824,
+    "market_cap_usd": 13225661,
+    "change_24h_pct": -4.70427,
+    "volume_24h_usd": 2539925
+   },
+   "price_ath_change_pct": -99.20287,
+   "label": "collapsed",
+   "reserve_provider_usd": 63839.48278525475,
+   "holders": null,
+   "main_pool": {
+    "address": "239mYnB7VDhtTe4WeXUqDUBKJ1RooTvyJofqkk9SFXir",
+    "reserve_usd": 77397.0848,
+    "volume_24h_usd": 0.0,
+    "age_hours": 22835.48,
+    "buys": 0,
+    "sells": 0,
+    "traders": null
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": true,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "D",
+   "_score": 40.0
+  },
+  {
+   "mint": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+   "coin_id": "wen-4",
+   "symbol": "WEN",
+   "name": "Wen",
+   "observed_at": "2026-12-03T06:18:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#wen-4",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 4.06e-06,
+    "market_cap_usd": 2951053,
+    "change_24h_pct": 1.9399,
+    "volume_24h_usd": 105408
+   },
+   "price_ath_change_pct": -99.20544,
+   "label": "collapsed",
+   "reserve_provider_usd": 341860.6124876628,
+   "holders": null,
+   "main_pool": {
+    "address": "9dZ2bEQ9Ci4uV3FWiLdVPZwQs92kkK4TaMfpfQUJW73n",
+    "reserve_usd": 41028.0358,
+    "volume_24h_usd": 8453.0852192811,
+    "age_hours": 23714.92,
+    "buys": 97,
+    "sells": 125,
+    "traders": 100
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  },
+  {
+   "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+   "coin_id": "helium",
+   "symbol": "HNT",
+   "name": "Helium",
+   "observed_at": "2026-12-03T06:05:16Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#helium",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 0.202366,
+    "market_cap_usd": 41648030,
+    "change_24h_pct": -1.63695,
+    "volume_24h_usd": 2196854
+   },
+   "price_ath_change_pct": -99.63124,
+   "label": "collapsed",
+   "reserve_provider_usd": 202152.96972401245,
+   "holders": null,
+   "main_pool": {
+    "address": "91axdGmMoqQQg2MPUXKxT3bdqX4p2RMLXqZSQgXn2JpM",
+    "reserve_usd": 206604.8007,
+    "volume_24h_usd": 61444.9926455816,
+    "age_hours": 31692.45,
+    "buys": 1440,
+    "sells": 1288,
+    "traders": 351
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": true,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "D",
+   "_score": 40.0
+  },
+  {
+   "mint": "mb1eu7TzEc71KxDpsmsKoucSSuuoGLv1drys1oP2jh6",
+   "coin_id": "helium-mobile",
+   "symbol": "MOBILE",
+   "name": "Helium Mobile",
+   "observed_at": "2026-12-03T06:17:46Z",
+   "listed": true,
+   "sources": {
+    "coingecko": "coins/markets#helium-mobile",
+    "token": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/mb1eu7TzEc71KxDpsmsKoucSSuuoGLv1drys1oP2jh6",
+    "pools": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/mb1eu7TzEc71KxDpsmsKoucSSuuoGLv1drys1oP2jh6/pools?page=1",
+    "mint": "rpc:getAccountInfo",
+    "holders": "failed: RateLimited"
+   },
+   "market": {
+    "price_usd": 3.004e-05,
+    "market_cap_usd": 2681908,
+    "change_24h_pct": -2.34103,
+    "volume_24h_usd": 1896.44
+   },
+   "price_ath_change_pct": -99.61356,
+   "label": "collapsed",
+   "reserve_provider_usd": 117426.11827623515,
+   "holders": null,
+   "main_pool": {
+    "address": "J7JuwTigM81beqwAUcf8BJZ43TPhMJR4aKGDPJS6mdSK",
+    "reserve_usd": 122486.4346,
+    "volume_24h_usd": 0.0,
+    "age_hours": 12440.84,
+    "buys": 0,
+    "sells": 0,
+    "traders": null
+   },
+   "pool_count": 20,
+   "authorities": {
+    "mint": false,
+    "freeze": false,
+    "read": true
+   },
+   "top10_share_pct": null,
+   "_grade": "A",
+   "_score": 0.0
+  }
+ ]
+}

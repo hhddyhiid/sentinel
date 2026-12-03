@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+reports/
+.pytest_cache/
+backtest/.cache/
+docs/assets/.render/
